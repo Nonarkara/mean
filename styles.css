@@ -6,6 +6,7 @@
    ============================================================ */
 
 :root {
+  --bar-height:   58px;
   --paper:        #f8f4ec;
   --paper-deep:   #f0eadd;
   --paper-warm:   #ebe2cf;
@@ -208,7 +209,6 @@ a:hover { color: var(--gold); border-bottom-color: var(--gold); }
   background: var(--paper-warm);
   padding: 3px 8px;
   font-weight: 500;
-  border-radius: 3px;
   margin-right: 6px;
 }
 .cover-mark {
@@ -282,7 +282,7 @@ a:hover { color: var(--gold); border-bottom-color: var(--gold); }
   padding-bottom: 18px;
   margin-bottom: 32px;
   position: sticky;
-  top: 60px;
+  top: var(--bar-height);
   background: var(--paper);
   z-index: 10;
 }
@@ -366,7 +366,6 @@ a:hover { color: var(--gold); border-bottom-color: var(--gold); }
   text-transform: uppercase;
   color: var(--ink-fade);
   margin: 4px 0 12px;
-  font-style: italic;
   font-style: normal;
 }
 .entry-defs {
@@ -456,7 +455,7 @@ a:hover { color: var(--gold); border-bottom-color: var(--gold); }
   width: 100%;
   max-width: 600px;
   padding: 28px 28px 18px;
-  box-shadow: 0 30px 80px rgba(0,0,0,.4);
+  border: 1px solid var(--rule);
   position: relative;
 }
 .search-box input {
@@ -686,7 +685,7 @@ a:hover { color: var(--gold); border-bottom-color: var(--gold); }
   font-size: 11px;
   letter-spacing: .14em;
   text-transform: uppercase;
-  box-shadow: 0 16px 40px rgba(0,0,0,.4);
+  border: 1px solid rgba(248,244,236,.18);
   transition: transform .5s cubic-bezier(.2,.8,.25,1), opacity .3s;
   opacity: 0;
   max-width: calc(100vw - 24px);
@@ -776,12 +775,12 @@ a:hover { color: var(--gold); border-bottom-color: var(--gold); }
    RESPONSIVE
    ============================================================ */
 @media (max-width: 720px) {
-  .alphabet-bar { padding: 8px 12px; gap: 8px; }
+  .alphabet-bar { padding: 8px 12px; gap: 8px; --bar-height: 52px; }
   .ab-letter { font-size: 14px; padding: 6px 5px; min-width: 24px; }
   .ab-btn { width: 36px; height: 36px; font-size: 16px; }
   .cover { padding: 6vh 6vw 8vh; }
   .dictionary { padding: 48px 5vw 32px; }
-  .letter-mark { gap: 16px; padding-bottom: 12px; margin-bottom: 20px; top: 56px; }
+  .letter-mark { gap: 16px; padding-bottom: 12px; margin-bottom: 20px; top: calc(var(--bar-height) - 6px); }
   .letter-mark .lm-letter { font-size: 80px; }
   .entry { padding: 18px 0; }
   .entry-word { font-size: 22px; }
@@ -802,7 +801,7 @@ a:hover { color: var(--gold); border-bottom-color: var(--gold); }
 /* PRINT */
 @media print {
   body::before { display: none; }
-  .alphabet-bar, .progress, .ab-tools, .menu-overlay, .search-overlay, .overlay-scrim, .continue-toast { display: none !important; }
+  .alphabet-bar, .progress, .ab-tools, .menu-overlay, .search-overlay, .overlay-scrim, .continue-toast, .library { display: none !important; }
   body { font-size: 11pt; background: white; color: black; }
   .cover { min-height: auto; page-break-after: always; }
   .letter-section { page-break-before: always; }
@@ -867,14 +866,13 @@ a:hover { color: var(--gold); border-bottom-color: var(--gold); }
   text-decoration: none;
   color: var(--lib-ink);
   position: relative;
-  transition: transform .35s cubic-bezier(.2,.8,.25,1), border-color .25s, background .25s, box-shadow .35s;
+  transition: transform .35s cubic-bezier(.2,.8,.25,1), border-color .25s, background .25s;
   min-height: 160px;
 }
 .lib-card:hover {
   transform: translateY(-4px);
   border-color: var(--lib-accent);
   background: rgba(255,255,255,.85);
-  box-shadow: 0 18px 40px -22px rgba(0,0,0,.35);
 }
 .lib-card.current {
   background: var(--lib-accent);

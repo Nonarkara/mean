@@ -158,11 +158,13 @@
 
   function openSearch() {
     searchOverlay.classList.add('open');
+    searchOverlay.setAttribute('aria-hidden', 'false');
     setTimeout(() => searchInput.focus(), 50);
     runSearch();
   }
   function closeSearch() {
     searchOverlay.classList.remove('open');
+    searchOverlay.setAttribute('aria-hidden', 'true');
     searchInput.value = '';
   }
   $('#searchBtn').addEventListener('click', openSearch);
@@ -171,6 +173,7 @@
     if (e.target === searchOverlay) closeSearch();
   });
 
+  let focusedIdx = 0;
   function runSearch() {
     const q = (searchInput.value || '').trim().toLowerCase();
     let results = LX;
@@ -198,7 +201,6 @@
     focusedIdx = 0;
     updateFocused();
   }
-  let focusedIdx = 0;
   function updateFocused() {
     $$('#searchResults li').forEach((li, i) => li.classList.toggle('focused', i === focusedIdx));
     const cur = searchResults.querySelector('.focused');
@@ -235,29 +237,35 @@
 
   // ----- MENU OVERLAY ------------------------------------------
   const menuOverlay = $('#menuOverlay');
-  $('#menuBtn').addEventListener('click', () => {
+  function openMenu() {
     menuOverlay.classList.add('open');
+    menuOverlay.setAttribute('aria-hidden', 'false');
     scrim.classList.add('show');
     updateMenuStats();
-  });
-  $('#menuClose').addEventListener('click', () => {
+  }
+  function closeMenu() {
     menuOverlay.classList.remove('open');
+    menuOverlay.setAttribute('aria-hidden', 'true');
     scrim.classList.remove('show');
-  });
-  scrim.addEventListener('click', () => {
-    menuOverlay.classList.remove('open');
-    scrim.classList.remove('show');
-  });
+  }
+  $('#menuBtn').addEventListener('click', openMenu);
+  $('#menuClose').addEventListener('click', closeMenu);
+  scrim.addEventListener('click', closeMenu);
 
   // ----- KEYBOARD ----------------------------------------------
   document.addEventListener('keydown', (e) => {
     if (e.target.matches('input, textarea')) return;
     if (e.key === '/') { e.preventDefault(); openSearch(); }
     else if (e.key === 'r' || e.key === 'R') { e.preventDefault(); randomEntry(); }
+    else if (e.key === 'ArrowDown' && window.scrollY < 100) {
+      // "↓ begin" — on the cover, ArrowDown starts the book
+      e.preventDefault();
+      const begin = $('#wotd');
+      if (begin) begin.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
     else if (e.key === 'Escape') {
       closeSearch();
-      menuOverlay.classList.remove('open');
-      scrim.classList.remove('show');
+      closeMenu();
     }
   });
 
@@ -308,17 +316,20 @@
     } catch(e) { return 0; }
   }
 
-  // Track which entry user is reading
+  // Track which entry user is reading (set up after renderDictionary)
   let currentEntry = null;
+  let bookmarkTimer = null;
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(en => {
       if (en.isIntersecting && en.intersectionRatio > 0.5) {
         currentEntry = en.target.dataset.id;
       }
     });
-    if (currentEntry) saveBookmark(currentEntry);
+    if (currentEntry) {
+      clearTimeout(bookmarkTimer);
+      bookmarkTimer = setTimeout(() => saveBookmark(currentEntry), 300);
+    }
   }, { threshold: [0.5], rootMargin: '-20% 0px -20% 0px' });
-  $$('.entry').forEach(el => observer.observe(el));
 
   // Continue toast
   let savedBook = null;
@@ -350,7 +361,7 @@
       toast.querySelector('.ct-jump').addEventListener('click', () => { jumpToEntry(savedBook); dismiss(); });
       toast.querySelector('.ct-x').addEventListener('click', dismiss);
       setTimeout(dismiss, 14000);
-    }, 1800);
+    }, 1000);
   }
 
   function updateMenuStats() {
@@ -401,6 +412,8 @@
   renderAlphabet();
   renderDictionary();
   renderWotd();
+  // Observe entries after they exist in the DOM
+  $$('.entry').forEach(el => observer.observe(el));
   markVisited();
   recordDayVisit();
   updateProgress();

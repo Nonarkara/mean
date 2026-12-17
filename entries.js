@@ -53,7 +53,7 @@ window.LEXICON = [
       "What I trained in before I knew it was a way of looking, not a way of building.",
       "The discipline that taught me to walk into a room and notice the height of the ceiling."
     ],
-    see: ["kahn", "anthropology"]
+    see: ["kahn"]
   },
 
   /* ───── B ───── */
@@ -96,7 +96,7 @@ window.LEXICON = [
     examples: [
       "I do my best thinking by the Huangpu, on a bicycle that ticks in a slightly different time signature than before."
     ],
-    see: ["huangpu", "thinking"]
+    see: ["huangpu"]
   },
   {
     word: "Boston",
@@ -104,8 +104,7 @@ window.LEXICON = [
     defs: [
       "The city where I learned to be cold, and to be alone with books.",
       "Where the radiators clicked all night in the MIT library, and I read Bachelard until I forgot to be Thai for an hour."
-    ],
-    see: ["mit", "winter"]
+    ]
   },
   {
     word: "Butterfly",
@@ -116,7 +115,7 @@ window.LEXICON = [
       "A dream.",
       "The suspicion that one is, on most days, the wrong of two possibilities."
     ],
-    see: ["zhuangzi", "dream"]
+    see: ["zhuangzi"]
   },
 
   /* ───── C ───── */
@@ -224,7 +223,7 @@ window.LEXICON = [
       "The discipline of watching people do what they do — as opposed to asking them what they do — and trusting the difference.",
       "Four years of it in Shanghai's alleyways taught me that policy by ethnography is the only policy that survives."
     ],
-    see: ["lilong", "shanghai", "anthropology"]
+    see: ["lilong", "shanghai"]
   },
 
   /* ───── F ───── */
@@ -296,7 +295,7 @@ window.LEXICON = [
       "Someone you can sit with in silence for an hour and feel met.",
       "Usually four. Occasionally five. Never twelve."
     ],
-    see: ["alone", "people"]
+    see: ["alone"]
   },
 
   /* ───── G ───── */

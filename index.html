@@ -5,13 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>What I Mean When I Say — A small dictionary by Non Arkaraprasertkul</title>
 <meta name="description" content="A personal lexicon by Dr. Non Arkaraprasertkul. One hundred words across three languages, defined the way a particular Thai anthropologist actually means them.">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='6' y='6' width='88' height='88' fill='%23f8f4ec' stroke='%232d5d4c' stroke-width='5'/%3E%3Ctext x='50' y='72' text-anchor='middle' font-family='Sarabun, serif' font-size='54' fill='%232d5d4c'%3E%E0%B8%99%E0%B8%99%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="book">
+<meta property="og:title" content="What I Mean When I Say — A small dictionary by Non Arkaraprasertkul">
+<meta property="og:description" content="One hundred words used wrong, often, and a smaller list used right. A personal lexicon by Dr. Non Arkaraprasertkul.">
+<meta property="og:url" content="https://mean.nonarkara.org/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f8f4ec">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Ibarra+Real+Nova:ital,wght@0,400..700;1,400..700&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=EB+Garamond:ital,wght@0,400..600;1,400..600&family=IBM+Plex+Mono:ital,wght@0,300..600;1,300..600&family=Sarabun:wght@300;400;500;600&family=Noto+Serif+Thai:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0da324da0e204440a172088c0fafc92c"}' ></script>
 </head>
 <body>
@@ -34,7 +38,7 @@
 </header>
 
 <!-- ════════ SEARCH OVERLAY ════════ -->
-<div class="search-overlay" id="searchOverlay" aria-hidden="true">
+<div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-hidden="true">
   <div class="search-box">
     <input type="search" id="searchInput" placeholder="Type a word…" autocomplete="off">
     <button class="search-close" id="searchClose" aria-label="Close">×</button>
@@ -44,7 +48,7 @@
 </div>
 
 <!-- ════════ MENU OVERLAY ════════ -->
-<aside class="menu-overlay" id="menuOverlay" aria-hidden="true">
+<aside class="menu-overlay" id="menuOverlay" role="dialog" aria-modal="true" aria-hidden="true">
   <button class="menu-close" id="menuClose" aria-label="Close">×</button>
   <h3 class="menu-head">A note on this book</h3>
   <p>This is a small dictionary of words I have used wrong, and a smaller list of words I have used right. There are about one hundred entries in three of my languages and a few imports from elsewhere.</p>
@@ -122,8 +126,8 @@
   </div>
 </footer>
 
-<script src="entries.js?v=1"></script>
-<script src="app.js?v=1"></script>
+<script src="entries.js?v=2"></script>
+<script src="app.js?v=2"></script>
 
 <!-- ════════ THE LIBRARY — all five books, current highlighted ════════ -->
 <aside class="library" aria-label="Other books by Non Arkaraprasertkul">
